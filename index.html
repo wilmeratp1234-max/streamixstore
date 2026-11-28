@@ -3368,7 +3368,7 @@
         ],
         paquetesTab2: [{ monto: "$25 USD", extra: "Código Digital", precioUSD: 30.00 }]
     },
-    "gift card apple": {
+"gift card apple": {
         categoria: "giftcards",
         tab1Nombre: "App Store & iTunes",
         tab2Nombre: "Más Vendidas",
@@ -3387,7 +3387,7 @@
             { monto: "$10 USD", extra: "Región USA", precioUSD: 13.50 },
             { monto: "$25 USD", extra: "Región USA", precioUSD: 28.50 }
         ]
-    },
+    }, // <--- Esta llave de cierre faltaba para "gift card apple"
     "ea sports fc 27 standard edition": {
         categoria: "juegos",
         tab1Nombre: "PlayStation 4",
@@ -3457,6 +3457,19 @@
         ],
         paquetesTab2: [
             { monto: "Primaria", extra: "PS5", precioUSD: 49.99, active: true }
+        ]
+    },
+    "minecraft java y bedrock global": {
+        categoria: "juegos",
+        tab1Nombre: "Modalidad PC",
+        tab2Nombre: "Edición Global",
+        idLabel: "CORREO DE TU CUENTA MICROSOFT / XBOX",
+        idPlaceholder: "Ingresa el correo para canje o activación",
+        paquetesTab1: [
+            { monto: "PC Windows", extra: "Java & Bedrock Global", precioUSD: 24.50, active: true }
+        ],
+        paquetesTab2: [
+            { monto: "PC Windows", extra: "Java & Bedrock Global", precioUSD: 24.50, active: true }
         ]
     }
 };
@@ -4700,6 +4713,17 @@ function consultarCodigoConAcceso() {
                 modalidades: [
                     { nombre: "PS5 · Secundaria", precioUSD: 0 },
                     { nombre: "PS5 · Primaria", precioUSD: 20.00 }
+                ]
+            },
+            {
+                id: "minecraft-java-bedrock",
+                titulo: "MINECRAFT JAVA Y BEDROCK GLOBAL",
+                consolas: "PC WINDOWS",
+                imagen: "https://gaming-cdn.com/images/products/442/orig/minecraft-java-bedrock-edition-pc-cover.jpg?v=1787555845",
+                descripcionCorta: "Edición Global Java & Bedrock para PC Windows. Incluye ambos juegos en una sola cuenta.",
+                precioDesdeUSD: 24.50,
+                modalidades: [
+                    { nombre: "PC Windows", precioUSD: 24.50 }
                 ]
             }
         ];
