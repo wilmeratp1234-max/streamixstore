@@ -116,6 +116,50 @@
         text-transform: uppercase;
     }
 	
+	#nieve-suave-streamix {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.particula-nieve {
+  position: fixed;
+  top: -16px;
+  color: #ffffff;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-name: derivaNieveSuave;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.particula-nieve.es-punto {
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.2) 70%, transparent 100%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+}
+
+.particula-nieve.es-fondo {
+  filter: blur(0.8px);
+}
+
+@keyframes derivaNieveSuave {
+  0% {
+    transform: translate3d(0, -16px, 0) scale(0.95);
+  }
+  50% {
+    transform: translate3d(var(--deriva-x, 14px), 50vh, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(calc(var(--deriva-x, 14px) * -0.6), 104vh, 0) scale(0.95);
+  }
+}
+	
 	/* ==================== CATÁLOGO Y FICHA DETALLADA DE VIDEOJUEGOS ==================== */
 .vj-kicker {
     font-size: 0.72rem;
@@ -1660,7 +1704,7 @@
             <button class="mobile-menu-btn" onclick="toggleDrawer()">☰</button>
 			
 					<!-- ==================== EFECTO DE NIEVE GLOBAL ==================== -->
-<div id="snow-container"></div>
+<div id="nieve-suave-streamix" aria-hidden="true"></div>
 
 			<!-- Logo STREAMIX con Gorro de Navidad -->
 <div class="logo-nav" onclick="mostrarVista('servicios')">
@@ -4877,6 +4921,63 @@ function mostrarVista(vista, actualizarUrl = true) {
                 actualizarModalidadVideojuego();
             }
         }
+		
+		function iniciarNieveEstiloReferencia() {
+  const contenedor = document.getElementById('nieve-suave-streamix');
+  if (!contenedor || document.getElementById('nieve-ref-lista')) return;
+
+  const marca = document.createElement('span');
+  marca.id = 'nieve-ref-lista';
+  marca.style.display = 'none';
+  contenedor.appendChild(marca);
+
+  const totalParticulas = 42;
+
+  for (let i = 0; i < totalParticulas; i++) {
+    const el = document.createElement('span');
+    el.className = 'particula-nieve';
+
+    const esFondo = i % 3 === 0;
+    if (esFondo) {
+      el.classList.add('es-fondo');
+    }
+
+    const tipo = i % 5;
+    if (tipo === 0 || tipo === 2) {
+      // Bolitas luminosas suaves
+      const tam = esFondo ? (Math.random() * 3 + 3).toFixed(1) : (Math.random() * 4 + 4).toFixed(1);
+      el.classList.add('es-punto');
+      el.style.width = `${tam}px`;
+      el.style.height = `${tam}px`;
+    } else if (tipo === 1) {
+      // Destello de 4 puntas tipo estrella
+      el.textContent = '✦';
+      el.style.fontSize = esFondo ? '9px' : '12px';
+    } else {
+      // Copo fino
+      el.textContent = '❄';
+      el.style.fontSize = esFondo ? '10px' : '14px';
+    }
+
+    const leftVw = (Math.random() * 100).toFixed(2);
+    const duracion = (Math.random() * 9 + 9).toFixed(2); // Caída lenta y tranquila (9s a 18s)
+    const delay = (Math.random() * 10).toFixed(2);
+    const opacidad = esFondo
+      ? (Math.random() * 0.25 + 0.18).toFixed(2)
+      : (Math.random() * 0.45 + 0.35).toFixed(2);
+    const deriva = ((Math.random() - 0.5) * 36).toFixed(1);
+
+    el.style.left = `${leftVw}vw`;
+    el.style.opacity = opacidad;
+    el.style.animationDuration = `${duracion}s`;
+    el.style.animationDelay = `-${delay}s`;
+    el.style.setProperty('--deriva-x', `${deriva}px`);
+
+    contenedor.appendChild(el);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', iniciarNieveEstiloReferencia);
 
         function comprarVideojuegoDirecto() {
             if (!videojuegoActual) return;
