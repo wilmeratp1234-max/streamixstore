@@ -4464,7 +4464,7 @@ function abrirDetalleVideojuego(idJuego) {
             <button onclick="ejecutarBusquedaDatos()" style="background: #111827; border: 1px solid #1f2937; color: #ffffff; padding: 7px 14px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; cursor: pointer;">
                 ❮ Volver a la lista
             </button>
-            <button onclick="verCodigoCuenta(${index})" style="background: #0e1320; border: 1px solid #00FFEF; color: #00FFEF; padding: 7px 16px; border-radius: 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 10px rgba(0, 255, 239, 0.18);">
+            <button onclick="abrirCodigoEnOtraPestana(${index})" style="background: #0e1320; border: 1px solid #00FFEF; color: #00FFEF; padding: 7px 16px; border-radius: 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 10px rgba(0, 255, 239, 0.18);">
                 🔐 Ver código
             </button>
         </div>
@@ -4478,6 +4478,209 @@ function abrirDetalleVideojuego(idJuego) {
         </div>
     `;
 }
+
+function abrirCodigoEnOtraPestana(index) {
+            const item = window.cuentasEncontradasCache[index];
+            if (!item) return;
+
+            const datos = {
+                correo: item.correo || '',
+                servicio: item.servicio || ''
+            };
+
+            const baseUrl = window.location.href.split('?')[0].split('#')[0].replace(/\/$/, '');
+            const urlDestino = `${baseUrl}/?sistema-de-codigos`;
+
+            window.open(urlDestino, JSON.stringify(datos));
+        }
+
+       function renderizarVistaCodigoIndependiente(correoInicial = '', servicioRaw = '') {
+            const servicioInicial = decodeURIComponent(servicioRaw || '').toLowerCase();
+            const correoDecodificado = decodeURIComponent(correoInicial || '');
+
+            // Cambia esta URL por el enlace directo de la imagen de fondo que quieras usar
+            const urlFondo = 'https://image-cdn.hypb.st/https://hypebeast.com/image/2019/04/marvel-studios-avengers-endgame-phase-four-projects-tw.jpg?w=1080&cbr=1&q=90&fit=max';
+
+            document.body.innerHTML = `
+                <div style="
+                    min-height: 100vh;
+                    width: 100vw;
+                    position: relative;
+                    background-color: #04060b;
+                    background-image: url('${urlFondo}');
+                    background-size: cover;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    background-attachment: fixed;
+                    color: #ffffff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 24px 16px;
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    box-sizing: border-box;
+                ">
+                    <div style="
+                        position: fixed;
+                        inset: 0;
+                        background: radial-gradient(circle at center, rgba(4, 6, 11, 0.55) 0%, rgba(4, 6, 11, 0.85) 100%);
+                        pointer-events: none;
+                        z-index: 0;
+                    "></div>
+
+                    <div style="
+                        position: relative;
+                        z-index: 1;
+                        width: 100%;
+                        max-width: 460px;
+                        background: rgba(11, 15, 25, 0.94);
+                        backdrop-filter: blur(10px);
+                        border: 1px solid #1f2937;
+                        border-radius: 20px;
+                        padding: 28px 24px;
+                        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 255, 239, 0.08);
+                        box-sizing: border-box;
+                    ">
+                        <div style="text-align: center; margin-bottom: 22px;">
+                            <div style="
+                                width: 64px;
+                                height: 64px;
+                                margin: 0 auto 14px auto;
+                                border-radius: 16px;
+                                background: #070a12;
+                                border: 1px solid rgba(0, 255, 239, 0.35);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                overflow: hidden;
+                                box-shadow: 0 0 18px rgba(0, 255, 239, 0.16);
+                            ">
+                                <img src="./favicon.png?v=2" alt="Streamix Logo" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+
+                            <div style="font-size: 1.5rem; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; line-height: 1.2;">
+                                Streamix <span style="color: #00FFEF;">Códigos</span>
+                            </div>
+                            <div style="font-size: 0.84rem; color: #9ca3af; margin-top: 5px;">
+                                Servicios digitales y consulta de códigos
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label style="font-size: 0.78rem; font-weight: 700; color: #e5e7eb;">Selecciona la plataforma</label>
+                                    <span style="font-size: 0.7rem; color: #6b7280; font-weight: 600;">Obligatorio</span>
+                                </div>
+                                <select id="cod-plataforma-select" style="
+                                    width: 100%;
+                                    background: #070a12;
+                                    border: 1px solid #1f2937;
+                                    border-radius: 10px;
+                                    padding: 12px 14px;
+                                    color: #ffffff;
+                                    font-size: 0.92rem;
+                                    outline: none;
+                                    cursor: pointer;
+                                    box-sizing: border-box;
+                                ">
+                                    <option value="">Selecciona una plataforma</option>
+                                    <option value="netflix" ${servicioInicial.includes('netflix') ? 'selected' : ''}>Netflix</option>
+                                    <option value="disney" ${servicioInicial.includes('disney') ? 'selected' : ''}>Disney+</option>
+                                    <option value="prime" ${servicioInicial.includes('prime') ? 'selected' : ''}>Prime Video</option>
+                                    <option value="max" ${servicioInicial.includes('max') || servicioInicial.includes('hbo') ? 'selected' : ''}>HBO Max</option>
+                                    <option value="crunchyroll" ${servicioInicial.includes('crunchyroll') ? 'selected' : ''}>Crunchyroll</option>
+                                    <option value="otro" ${servicioInicial && !['netflix','disney','prime','max','hbo','crunchyroll'].some(p => servicioInicial.includes(p)) ? 'selected' : ''}>Otro servicio</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #e5e7eb; margin-bottom: 7px;">Correo</label>
+                                <input type="email" id="cod-correo-input" value="${correoDecodificado}" placeholder="usuario@dominio.com" style="
+                                    width: 100%;
+                                    background: #070a12;
+                                    border: 1px solid #1f2937;
+                                    border-radius: 10px;
+                                    padding: 12px 14px;
+                                    color: #ffffff;
+                                    font-size: 0.92rem;
+                                    outline: none;
+                                    box-sizing: border-box;
+                                ">
+                            </div>
+
+                            <div>
+                                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #e5e7eb; margin-bottom: 7px;">Código de acceso</label>
+                                <input type="text" id="cod-acceso-input" placeholder="0 0 0 0 0" maxlength="12" style="
+                                    width: 100%;
+                                    background: #070a12;
+                                    border: 1px solid #1f2937;
+                                    border-radius: 10px;
+                                    padding: 12px 14px;
+                                    color: #ffffff;
+                                    font-size: 0.95rem;
+                                    font-weight: 700;
+                                    text-align: center;
+                                    letter-spacing: 4px;
+                                    outline: none;
+                                    box-sizing: border-box;
+                                ">
+                            </div>
+
+                            <button type="button" onclick="consultarCodigoConAcceso()" style="
+                                width: 100%;
+                                background: #00FFEF;
+                                color: #04060b;
+                                border: none;
+                                border-radius: 10px;
+                                padding: 13px 16px;
+                                font-size: 0.92rem;
+                                font-weight: 800;
+                                cursor: pointer;
+                                margin-top: 4px;
+                                box-shadow: 0 4px 18px rgba(0, 255, 239, 0.3);
+                            ">
+                                Ingresar
+                            </button>
+
+                            <div style="text-align: center; font-size: 0.73rem; color: #6b7280; line-height: 1.45; margin-top: 2px;">
+                                Solo pueden ingresar correos activos registrados por este administrador.
+                            </div>
+
+                            <div id="codigo-resultado-box" style="display: none; background: #070a12; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; text-align: center; margin-top: 4px;"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        (function comprobarPestanaCodigo() {
+            const params = new URLSearchParams(window.location.search);
+            const esRutaCodigo = params.has('sistema-de-codigos') || window.location.pathname.endsWith('/sistema-de-codigos');
+
+            if (esRutaCodigo) {
+                let correoParam = params.get('correo') || '';
+                let servicioParam = params.get('servicio') || '';
+
+                if (window.name && window.name.startsWith('{')) {
+                    try {
+                        const datos = JSON.parse(window.name);
+                        correoParam = datos.correo || correoParam;
+                        servicioParam = datos.servicio || servicioParam;
+                    } catch (e) {}
+                }
+
+                // Cambia la URL visible a .../sistema-de-codigos sin parámetros
+                const rutaBase = window.location.pathname.replace(/\/$/, '').replace(/\/sistema-de-codigos$/, '');
+                history.replaceState(null, '', `${rutaBase}/sistema-de-codigos`);
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', () => renderizarVistaCodigoIndependiente(correoParam, servicioParam));
+                } else {
+                    renderizarVistaCodigoIndependiente(correoParam, servicioParam);
+                }
+            }
+        })();
 
 function verCodigoCuenta(index) {
     const item = window.cuentasEncontradasCache[index];
