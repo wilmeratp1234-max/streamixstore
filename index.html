@@ -159,6 +159,28 @@
     transform: translate3d(calc(var(--deriva-x, 14px) * -0.6), 104vh, 0) scale(0.95);
   }
 }
+
+.account-item-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #131b2e;
+    border: 1px solid #1f2937;
+    color: #00FFEF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.account-item-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 	
 	/* ==================== CATÁLOGO Y FICHA DETALLADA DE VIDEOJUEGOS ==================== */
 .vj-kicker {
@@ -4395,63 +4417,99 @@ function abrirDetalleVideojuego(idJuego) {
             const inp = document.getElementById("search-phone-input");
             if (inp) inp.style.borderColor = '#1f2937';
         }
+		
+		function obtenerLogoPlataforma(nombreServicio) {
+    const srv = String(nombreServicio || '').toLowerCase();
 
-        function ejecutarBusquedaDatos() {
-            const inputTelefono = document.getElementById("search-phone-input");
-            if (!inputTelefono) return;
+    const mapaLogos = [
+        { clave: 'netflix personal', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0cMo-_nUdZeTFpq-DtJpYjfxcodMcWpU1GlzFugCSGIuYH7z1bRq21V9a&s=10' },
+        { clave: 'netflix', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0cMo-_nUdZeTFpq-DtJpYjfxcodMcWpU1GlzFugCSGIuYH7z1bRq21V9a&s=10' },
+        { clave: 'disney', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqq1cMuB1cYRHSa6tNkK7nf_DRk8drwjF1lvYHPltlUiwl1Pwzthbiu3E-&s=10' },
+        { clave: 'prime', url: 'https://i.vimeocdn.com/video/1590426600-b43c27725781caa7572d1f17045a2020b1ae8fe443c33a0f4536aa70fdb5fd2c-d?f=webp' },
+        { clave: 'hbo', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEkRUatyP1GHB1SqGF4-JyztKwUtyizuzIPdUi2xQrTA&s=10' },
+        { clave: 'max', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEkRUatyP1GHB1SqGF4-JyztKwUtyizuzIPdUi2xQrTA&s=10' },
+        { clave: 'crunchyroll', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXllnU1aiJFYK2NCFWhp5_TGhSABokIZuYM8jvg3_EoKBJbygbUlk70vuE&s=10' },
+        { clave: 'paramount', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdeIhuogFGWiTszR89JHiqipisx8iD5V_UlA_ZTp5e5w&s' },
+        { clave: 'vix', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUsaChItHlPmIGsKcinQkCKo_zwiaoIKzMVKDI8lH7PEYkYQ4CPACctsg&s=10' },
+        { clave: 'appletv', url: 'https://www.apple.com/v/apple-tv/c/images/meta/apple-tv__ft1nltyknfmi_og.png' },
+        { clave: 'apple tv', url: 'https://www.apple.com/v/apple-tv/c/images/meta/apple-tv__ft1nltyknfmi_og.png' },
+        { clave: 'universal', url: 'https://img.utdstc.com/screen/c4d/e10/c4de1000ebc7ca811c484501071d831b203228ea210844787a40341a0ff36e6c:600' },
+        { clave: 'viki', url: 'https://yt3.googleusercontent.com/ytc/AIdro_kuMeIFzmBh7miBgkx93Dam8_wlj7xK8MefHeF1xLYOKhQw=s900-c-k-c0x00ffffff-no-rj' },
+        { clave: 'streamix tv', url: 'https://cdn.aptoide.com/imgs/e/a/0/ea014d4b61d36715d08a1dc5408923a6_icon.png' },
+        { clave: 'flujotv', url: 'https://tribe-s3-production.imgix.net/nn8HNwyCVYrHEl52osDxF?fit=max&w=1000&auto=compress,format' },
+        { clave: 'flujo tv', url: 'https://tribe-s3-production.imgix.net/nn8HNwyCVYrHEl52osDxF?fit=max&w=1000&auto=compress,format' },
+        { clave: 'spotify', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv2u0n9nE48jBZzUSsxgLyIDQjlsszJUp0sqXMALySGyWuABVnXBdX3dw&s=10' },
+        { clave: 'youtube', url: 'https://cdn.pixabay.com/video/2022/01/10/103984-664525664_tiny.jpg' },
+        { clave: 'canva', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR5v_74Hg7CKDhnDGbrDf5rmjQGUEpHAmFs2mqbgb7qkR1jQPPULQAXUU&s=10' },
+        { clave: 'capcut', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj9V_tUfcP_gOBrC6OGDOmOtxMJZTQtPPAQbR6g1ojV-PnmyeHUjOFjvYL&s=10' },
+        { clave: 'google one', url: 'https://img.magnific.com/vector-premium/iconos-google-iconos-gmail-ilustracion-vectorial-editable_981536-461.jpg?semt=ais_hybrid&w=740&q=80' },
+        { clave: 'tiktok', url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjN6eDGV6_XceXpMMmhSoA_uGzfW-rOgDH-wnVk6gJA1_k-fW2AonL3y0&s=10' },
+        { clave: 'telegram', url: 'https://cdn.pixabay.com/photo/2021/12/27/10/50/telegram-6896827_1280.png' }
+    ];
 
-            const telefonoLimpio = inputTelefono.value.trim().replace(/[^0-9]/g, '');
-            if (!telefonoLimpio) {
-                inputTelefono.style.borderColor = '#ff4d4d';
-                alert("Por favor, ingresa un número de teléfono válido.");
+    const encontrada = mapaLogos.find(item => srv.includes(item.clave));
+    return encontrada ? encontrada.url : './favicon.png?v=2';
+}
+
+       function ejecutarBusquedaDatos() {
+    const inputTelefono = document.getElementById("search-phone-input");
+    if (!inputTelefono) return;
+
+    const telefonoLimpio = inputTelefono.value.trim().replace(/[^0-9]/g, '');
+    if (!telefonoLimpio) {
+        inputTelefono.style.borderColor = '#ff4d4d';
+        alert("Por favor, ingresa un número de teléfono válido.");
+        return;
+    }
+
+    const emptyBox = document.getElementById("search-empty-box");
+    const resultsBox = document.getElementById('search-results-box');
+    const accountsList = document.getElementById("search-accounts-list");
+
+    if (emptyBox) emptyBox.style.display = "none";
+    if (resultsBox) resultsBox.style.display = "flex";
+    if (accountsList) accountsList.innerHTML = `<div style="text-align: center; color: #00FFEF; padding: 40px 0; font-weight: bold;">🔍 Consultando...</div>`;
+
+    fetch(`${URL_GOOGLE_APPS_SCRIPT}?telefono=${telefonoLimpio}&token=${TOKEN_SECRETO}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.error) {
+                if (accountsList) accountsList.innerHTML = `<div style="text-align: center; color: #ff4d4d; padding: 30px 0;">❌ Error de seguridad: ${data.error}</div>`;
+                return;
+            }
+            if (!data.resultados || data.resultados.length === 0) {
+                if (accountsList) {
+                    accountsList.innerHTML = `<div style="text-align: center; color: #9ca3af; padding: 40px 0;">❌ No se encontraron cuentas activas asociadas al teléfono <strong>${telefonoLimpio}</strong>.</div>`;
+                }
                 return;
             }
 
-            const emptyBox = document.getElementById("search-empty-box");
-            const resultsBox = document.getElementById('search-results-box');
-            const accountsList = document.getElementById("search-accounts-list");
-
-            if (emptyBox) emptyBox.style.display = "none";
-            if (resultsBox) resultsBox.style.display = "flex";
-            if (accountsList) accountsList.innerHTML = `<div style="text-align: center; color: #00FFEF; padding: 40px 0; font-weight: bold;">🔍 Consultando...</div>`;
-
-            fetch(`${URL_GOOGLE_APPS_SCRIPT}?telefono=${telefonoLimpio}&token=${TOKEN_SECRETO}`)
-                .then(res => res.json())
-                .then(data => {
-                    if (data.error) {
-                        if (accountsList) accountsList.innerHTML = `<div style="text-align: center; color: #ff4d4d; padding: 30px 0;">❌ Error de seguridad: ${data.error}</div>`;
-                        return;
-                    }
-                    if (!data.resultados || data.resultados.length === 0) {
-                        if (accountsList) {
-                            accountsList.innerHTML = `<div style="text-align: center; color: #9ca3af; padding: 40px 0;">❌ No se encontraron cuentas activas asociadas al teléfono <strong>${telefonoLimpio}</strong>.</div>`;
-                        }
-                        return;
-                    }
-
-                    window.cuentasEncontradasCache = data.resultados;
-                    let htmlResultados = `<div class="search-results-header">CUENTAS ENCONTRADAS PARA TU NÚMERO (${data.resultados.length})</div>`;
-                    data.resultados.forEach((item, idx) => {
-                        htmlResultados += `
-                            <div class="account-result-item" onclick="verDetalleCuenta(${idx})">
-                                <div class="account-item-left">
-                                    <div class="account-item-icon">🎬</div>
-                                    <div>
-                                        <div class="account-item-mail">${item.servicio ? item.servicio.toUpperCase() : ''} - ${item.correo || ''}</div>
-                                        <div class="account-item-sub">Perfil: ${item.perfil || "Principal"} · Corte: ${item.fechaCorte || 'N/A'}</div>
-                                    </div>
-                                </div>
-                                <span style="color: #00FFEF; font-weight: bold; font-size: 0.85rem;">Ver datos ➔</span>
+            window.cuentasEncontradasCache = data.resultados;
+            let htmlResultados = `<div class="search-results-header">CUENTAS ENCONTRADAS PARA TU NÚMERO (${data.resultados.length})</div>`;
+            data.resultados.forEach((item, idx) => {
+                const logoUrl = obtenerLogoPlataforma(item.servicio);
+                htmlResultados += `
+                    <div class="account-result-item" onclick="verDetalleCuenta(${idx})">
+                        <div class="account-item-left">
+                            <div class="account-item-icon">
+                                <img src="${logoUrl}" alt="${item.servicio || 'Plataforma'}" onerror="this.onerror=null;this.src='./favicon.png?v=2';">
                             </div>
-                        `;
-                    });
-                    if (accountsList) accountsList.innerHTML = htmlResultados;
-                })
-                .catch(err => {
-                    console.error(err);
-                    if (accountsList) accountsList.innerHTML = `<div style="text-align: center; color: #ff4d4d; padding: 30px 0;">Error de conexión con la base de datos. Intenta nuevamente.</div>`;
-                });
-        }
+                            <div>
+                                <div class="account-item-mail">${item.servicio ? item.servicio.toUpperCase() : ''} - ${item.correo || ''}</div>
+                                <div class="account-item-sub">Perfil: ${item.perfil || "Principal"} · Corte: ${item.fechaCorte || 'N/A'}</div>
+                            </div>
+                        </div>
+                        <span style="color: #00FFEF; font-weight: bold; font-size: 0.85rem;">Ver datos ➔</span>
+                    </div>
+                `;
+            });
+            if (accountsList) accountsList.innerHTML = htmlResultados;
+        })
+        .catch(err => {
+            console.error(err);
+            if (accountsList) accountsList.innerHTML = `<div style="text-align: center; color: #ff4d4d; padding: 30px 0;">Error de conexión con la base de datos. Intenta nuevamente.</div>`;
+        });
+}
 
         function verDetalleCuenta(index) {
     const item = window.cuentasEncontradasCache[index];
